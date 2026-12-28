@@ -23,11 +23,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android licenses
+        run: yes | sdkmanager --licenses || true
 
       - name: Install Android SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: |
+          sdkmanager --install \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -35,10 +38,11 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build APK
+        working-directory: MZPoolMasterV3
         run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: MZ-Pool-Master-V3-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: MZPoolMasterV3/app/build/outputs/apk/debug/app-debug.apk
