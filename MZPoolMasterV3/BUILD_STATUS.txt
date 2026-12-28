@@ -1,0 +1,1 @@
+Local APK compilation was not possible in the provided build environment: Java 21 exists, but a usable Gradle executable and Android SDK are absent. No APK is claimed or included. Use the included GitHub Actions workflow or Android Studio to build the debug APK.
