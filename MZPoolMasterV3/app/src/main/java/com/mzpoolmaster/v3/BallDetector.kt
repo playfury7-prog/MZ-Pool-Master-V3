@@ -39,7 +39,7 @@ object BallDetector {
                 }
             }
             val area=n*cell*cell; if(area !in 5..900) continue
-            val px=(sumX/n)*sx; val py=(sumY/n)*sy; val radius=(sqrt(area/Math.PI)*((sx+sy)/2f)).coerceIn(5f,22f)
+            val px=(sumX/n)*sx; val py=(sumY/n)*sy; val radius=(sqrt(area.toDouble()/Math.PI).toFloat()*((sx+sy)/2f)).coerceIn(5f,22f)
             if(balls.none { (it.p-V2(px,py)).length()<radius*1.7f }) balls += Ball(V2(px,py),radius,white,if(white) Color.WHITE else c)
         }
         small.recycle()
